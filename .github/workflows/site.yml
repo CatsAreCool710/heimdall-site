@@ -1,0 +1,57 @@
+name: Site
+
+# Builds and publishes the Heimdall documentation site, as tools/deploy.sh does: the home page and
+# each repository's guides, main's and dev's. On a push to dev or main here, once a day for the
+# other repositories' guides, and when asked.
+#
+# It signs in as the site's deploy account, whose key may only run tools/receive.sh on the web
+# server, so this workflow can publish the site and do nothing else there. The server is named
+# only in secrets: SITE_HOST (the account and host, as user@host), SITE_DEPLOY_KEY (its private
+# key) and SITE_KNOWN_HOSTS (the server's host key).
+
+on:
+  push:
+    branches: [main, dev]
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+# One publish at a time, the newest winning.
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Only the real repository has the secrets; a fork's copy does nothing.
+    if: github.repository == 'CatsAreCool710/heimdall-site'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Trust only the server's own key
+        env:
+          SITE_HOST: ${{ secrets.SITE_HOST }}
+          KNOWN_HOSTS: ${{ secrets.SITE_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/site_deploy
+          chmod 600 ~/.ssh/known_hosts ~/.ssh/site_deploy
+          printf 'Host %s\n  IdentityFile ~/.ssh/site_deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' \
+            "${SITE_HOST#*@}" > ~/.ssh/config
+      - name: Build and publish
+        env:
+          SITE_HOST: ${{ secrets.SITE_HOST }}
+        run: sh tools/deploy.sh
+      - name: Forget the key
+        if: always()
+        run: rm -f ~/.ssh/site_deploy
