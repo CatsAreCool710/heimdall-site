@@ -272,7 +272,7 @@ PAGE = """<!doctype html>
 {notice}{body}
 </main>
 <footer>
-<p>This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Heimdall's documentation</a>.</p>
+<p>Copyright 2026 Jeremiah Ticket and the Heimdall contributors. This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Heimdall's documentation</a>.</p>
 </footer>
 </body>
 </html>
@@ -455,8 +455,9 @@ anyone when it matters.</p>
 <a href="{github}heimdall-client">the desktop and terminal apps</a>,
 <a href="{github}heimdall-server">the server</a> and
 <a href="{github}heimdall-protocol">the protocol</a>.</p>
-<p>The documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative
-Commons Attribution 4.0 International license</a> (CC BY 4.0).</p>
+<p>Copyright 2026 Jeremiah Ticket and the Heimdall contributors. The documentation is under the
+<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International
+license</a> (CC BY 4.0).</p>
 </main>
 </body>
 </html>
