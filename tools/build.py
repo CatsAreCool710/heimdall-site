@@ -272,7 +272,7 @@ PAGE = """<!doctype html>
 {notice}{body}
 </main>
 <footer>
-<p>{site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Heimdall's documentation</a>.</p>
+<p>This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Heimdall's documentation</a>.</p>
 </footer>
 </body>
 </html>
@@ -339,8 +339,10 @@ def site_links(md, repo, branch, dev, in_docs):
         md = re.sub(r"\]\(\.\./dev-docs/([\w-]+)\.md(#[^)]*)?\)", lambda m: "](%sdevelopers/%s%s)" % (
             GUIDES_ROOT, "" if m.group(1) == "README" else m.group(1) + "/", m.group(2) or ""), md)
         md = re.sub(r"\]\(\.\./([^)\s]+)\)", lambda m: "](%s%s/blob/%s/%s)" % (GITHUB, repo, branch, m.group(1)), md)
-        # A file in a folder of docs/, such as the protocol's proposals/, which the site doesn't
-        # publish: on GitHub.
+        # A file of docs/ that isn't a guide, such as its LICENSE, or one in a folder of it, such
+        # as the protocol's proposals/, which the site doesn't publish: on GitHub.
+        md = re.sub(r"\]\(([\w-]+(?:\.(?!md\b)\w+)?)\)", lambda m: "](%s%s/blob/%s/docs/%s)" % (
+            GITHUB, repo, branch, m.group(1)), md)
         md = re.sub(r"\]\(((?:[\w-]+/)+[^)\s]*)\)", lambda m: "](%s%s/blob/%s/docs/%s)" % (
             GITHUB, repo, branch, m.group(1)), md)
     else:
@@ -453,6 +455,8 @@ anyone when it matters.</p>
 <a href="{github}heimdall-client">the desktop and terminal apps</a>,
 <a href="{github}heimdall-server">the server</a> and
 <a href="{github}heimdall-protocol">the protocol</a>.</p>
+<p>The documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative
+Commons Attribution 4.0 International license</a> (CC BY 4.0).</p>
 </main>
 </body>
 </html>
