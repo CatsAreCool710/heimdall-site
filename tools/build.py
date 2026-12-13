@@ -39,16 +39,16 @@ SITE_NAME = "Heimdall"
 SECTIONS = {
     "android": dict(repo="heimdall-android", name="Heimdall for Android",
                     about="The Android app: installing it, logging in, talking, and every setting.",
-                    license="GNU Affero General Public License, version 3"),
+                    license="GNU General Public License, version 3 or later"),
     "desktop": dict(repo="heimdall-client", name="Heimdall for desktop and terminal",
                     about="The desktop app for Windows and Linux, and the terminal client and terminal UI.",
-                    license="GNU Affero General Public License, version 3"),
+                    license="GNU General Public License, version 3 or later"),
     "server": dict(repo="heimdall-server", name="Heimdall server",
                    about="Running a Heimdall server: installing, configuring, accounts and operating it.",
-                   license="GNU Affero General Public License, version 3"),
+                   license="GNU Affero General Public License, version 3 or later"),
     "protocol": dict(repo="heimdall-protocol", name="Heimdall protocol",
                      about="How Heimdall works: the wire protocol, encryption, logging in and privacy, for developers.",
-                     license="Apache License, version 2.0"),
+                     license="MIT license or the Apache License, version 2.0, at your choice"),
 }
 BY_REPO = {s["repo"]: key for key, s in SECTIONS.items()}
 
