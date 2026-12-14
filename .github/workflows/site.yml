@@ -27,7 +27,7 @@ permissions:
 jobs:
   publish:
     # Only the real repository has the secrets; a fork's copy does nothing.
-    if: github.repository == 'CatsAreCool710/heimdall-site'
+    if: github.repository == 'CatsAreCool710/hermod-site'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

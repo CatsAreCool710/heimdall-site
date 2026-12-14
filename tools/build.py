@@ -37,16 +37,16 @@ SITE_NAME = "Hermod"
 # Each section: its folder on the site, the repository it comes from, its name and what it is for,
 # and its license.
 SECTIONS = {
-    "android": dict(repo="heimdall-android", name="Hermod for Android",
+    "android": dict(repo="hermod-android", name="Hermod for Android",
                     about="The Android app: installing it, logging in, talking, and every setting.",
                     license="GNU General Public License, version 3 or later"),
-    "desktop": dict(repo="heimdall-client", name="Hermod for desktop and terminal",
+    "desktop": dict(repo="hermod-client", name="Hermod for desktop and terminal",
                     about="The desktop app for Windows and Linux, and the terminal client and terminal UI.",
                     license="GNU General Public License, version 3 or later"),
-    "server": dict(repo="heimdall-server", name="Hermod server",
+    "server": dict(repo="hermod-server", name="Hermod server",
                    about="Running a Hermod server: installing, configuring, accounts and operating it.",
                    license="GNU Affero General Public License, version 3 or later"),
-    "protocol": dict(repo="heimdall-protocol", name="Hermod protocol",
+    "protocol": dict(repo="hermod-protocol", name="Hermod protocol",
                      about="How Hermod works: the wire protocol, encryption, logging in and privacy, for developers.",
                      license="MIT license or the Apache License, version 2.0, at your choice"),
 }
@@ -451,10 +451,10 @@ anyone when it matters.</p>
 <h2>Documentation</h2>
 {sections}
 <h2>Source code</h2>
-<p>Hermod is free software, on GitHub: <a href="{github}heimdall-android">the Android app</a>,
-<a href="{github}heimdall-client">the desktop and terminal apps</a>,
-<a href="{github}heimdall-server">the server</a> and
-<a href="{github}heimdall-protocol">the protocol</a>.</p>
+<p>Hermod is free software, on GitHub: <a href="{github}hermod-android">the Android app</a>,
+<a href="{github}hermod-client">the desktop and terminal apps</a>,
+<a href="{github}hermod-server">the server</a> and
+<a href="{github}hermod-protocol">the protocol</a>.</p>
 <p>Copyright 2026 Jeremiah Ticket and the Hermod contributors. The documentation is under the
 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International
 license</a> (CC BY 4.0).</p>

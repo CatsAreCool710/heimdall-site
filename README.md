@@ -5,10 +5,10 @@ and a section for each repository's guides, built from its `docs/` folder.
 
 | Section | Repository | For |
 | --- | --- | --- |
-| `android/` | heimdall-android | The Android app |
-| `desktop/` | heimdall-client | The desktop app, terminal client and terminal UI |
-| `server/` | heimdall-server | Running a server |
-| `protocol/` | heimdall-protocol | Developers: the protocol, encryption and privacy |
+| `android/` | hermod-android | The Android app |
+| `desktop/` | hermod-client | The desktop app, terminal client and terminal UI |
+| `server/` | hermod-server | Running a server |
+| `protocol/` | hermod-protocol | Developers: the protocol, encryption and privacy |
 
 Each section is built from its repository's `main` branch, for the stable
 release, and from `dev`, under `dev/`. A repository whose `main` has no

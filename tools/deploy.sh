@@ -25,10 +25,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # section repository
-sections="android heimdall-android
-desktop heimdall-client
-server heimdall-server
-protocol heimdall-protocol"
+sections="android hermod-android
+desktop hermod-client
+server hermod-server
+protocol hermod-protocol"
 
 mkdir -p "$tmp/site"
 python "$root/tools/build.py" home "$tmp/site" > /dev/null
