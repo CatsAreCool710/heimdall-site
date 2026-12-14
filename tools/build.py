@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Adapted from Heidrun's tools/site/build.py (Copyright (C) 2026 Heidrun contributors), under the
 # GNU General Public License, version 3 or later.
-"""Builds the Heimdall documentation site: a home page, and a section for each repository's guides.
+"""Builds the Hermod documentation site: a home page, and a section for each repository's guides.
 
 Plain Python, no packages: it reads the Markdown the guides use (headings, paragraphs, lists,
 tables, code, quotes, rules, links, bold, italics) and writes one page per guide, each at its own
@@ -20,7 +20,7 @@ home page and the stylesheet. redirect writes, for every page under <from>, a pa
 place under <to> that sends people on: a section with no stable release yet sends its readers to
 its dev guides. tools/deploy.sh runs them all.
 
-Links become links between pages: within a section, to another section (a heimdall-client guide's
+Links become links between pages: within a section, to another section (a hermod-client guide's
 ../protocol/docs/encryption.md, or a GitHub address of another repository's docs/), and to GitHub
 for any other file in the repository. Anchors keep GitHub's form.
 """
@@ -32,22 +32,22 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/CatsAreCool710/"
-SITE_NAME = "Heimdall"
+SITE_NAME = "Hermod"
 
 # Each section: its folder on the site, the repository it comes from, its name and what it is for,
 # and its license.
 SECTIONS = {
-    "android": dict(repo="heimdall-android", name="Heimdall for Android",
+    "android": dict(repo="heimdall-android", name="Hermod for Android",
                     about="The Android app: installing it, logging in, talking, and every setting.",
                     license="GNU General Public License, version 3 or later"),
-    "desktop": dict(repo="heimdall-client", name="Heimdall for desktop and terminal",
+    "desktop": dict(repo="heimdall-client", name="Hermod for desktop and terminal",
                     about="The desktop app for Windows and Linux, and the terminal client and terminal UI.",
                     license="GNU General Public License, version 3 or later"),
-    "server": dict(repo="heimdall-server", name="Heimdall server",
-                   about="Running a Heimdall server: installing, configuring, accounts and operating it.",
+    "server": dict(repo="heimdall-server", name="Hermod server",
+                   about="Running a Hermod server: installing, configuring, accounts and operating it.",
                    license="GNU Affero General Public License, version 3 or later"),
-    "protocol": dict(repo="heimdall-protocol", name="Heimdall protocol",
-                     about="How Heimdall works: the wire protocol, encryption, logging in and privacy, for developers.",
+    "protocol": dict(repo="heimdall-protocol", name="Hermod protocol",
+                     about="How Hermod works: the wire protocol, encryption, logging in and privacy, for developers.",
                      license="MIT license or the Apache License, version 2.0, at your choice"),
 }
 BY_REPO = {s["repo"]: key for key, s in SECTIONS.items()}
@@ -272,7 +272,7 @@ PAGE = """<!doctype html>
 {notice}{body}
 </main>
 <footer>
-<p>Copyright 2026 Jeremiah Ticket and the Heimdall contributors. This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Heimdall's documentation</a>.</p>
+<p>Copyright 2026 Jeremiah Ticket and the Hermod contributors. This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Hermod's documentation</a>.</p>
 </footer>
 </body>
 </html>
@@ -425,14 +425,14 @@ HOME = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heimdall documentation</title>
-<meta name="description" content="Heimdall is a privacy-first push-to-talk app, made to be used all day with a screen reader.">
+<title>Hermod documentation</title>
+<meta name="description" content="Hermod is a privacy-first push-to-talk app, made to be used all day with a screen reader.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
-<a class="site" href="./">Heimdall</a>
+<a class="site" href="./">Hermod</a>
 <nav aria-label="Sections">
 <ul>
 {nav}
@@ -440,22 +440,22 @@ HOME = """<!doctype html>
 </nav>
 </header>
 <main id="content" tabindex="-1">
-<h1>Heimdall</h1>
-<p>Heimdall is a privacy-first push-to-talk app: channels and contacts, live voice with talk tones,
+<h1>Hermod</h1>
+<p>Hermod is a privacy-first push-to-talk app: channels and contacts, live voice with talk tones,
 text messages and missed voice, all end-to-end encrypted, on a server you can host yourself that
 cannot hear or read what is said. It is made to be used all day with a screen reader, and to be as
 clear for sighted people.</p>
-<p>Heimdall is very experimental. It has not been released, and its encryption and login code have
+<p>Hermod is very experimental. It has not been released, and its encryption and login code have
 not had an independent security audit. Don't rely on it yet to keep anything private or to reach
 anyone when it matters.</p>
 <h2>Documentation</h2>
 {sections}
 <h2>Source code</h2>
-<p>Heimdall is free software, on GitHub: <a href="{github}heimdall-android">the Android app</a>,
+<p>Hermod is free software, on GitHub: <a href="{github}heimdall-android">the Android app</a>,
 <a href="{github}heimdall-client">the desktop and terminal apps</a>,
 <a href="{github}heimdall-server">the server</a> and
 <a href="{github}heimdall-protocol">the protocol</a>.</p>
-<p>Copyright 2026 Jeremiah Ticket and the Heimdall contributors. The documentation is under the
+<p>Copyright 2026 Jeremiah Ticket and the Hermod contributors. The documentation is under the
 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International
 license</a> (CC BY 4.0).</p>
 </main>

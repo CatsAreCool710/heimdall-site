@@ -3,13 +3,13 @@
 # Runs on the web server as the site's deploy account, as the only command its SSH key may run.
 # Copied from Heidrun's tools/site/receive.sh. Reads the built site as a tar on standard input,
 # unpacks it beside the one being served, and switches to it at once, so nobody is served half of
-# it; the old one is then removed. It writes nowhere but HEIMDALL_SITE_BASE, and the web server
+# it; the old one is then removed. It writes nowhere but HERMOD_SITE_BASE, and the web server
 # serves its "current" link. Setting up the account and the web server is the server's own
 # business, not this repository's.
 set -eu
 umask 022
 
-base=${HEIMDALL_SITE_BASE:?HEIMDALL_SITE_BASE must name the folder the site is kept in}
+base=${HERMOD_SITE_BASE:?HERMOD_SITE_BASE must name the folder the site is kept in}
 new="$base/site.$(date +%Y%m%d%H%M%S).$$"
 
 mkdir "$new"

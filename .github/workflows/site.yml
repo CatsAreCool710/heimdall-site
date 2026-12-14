@@ -1,6 +1,6 @@
 name: Site
 
-# Builds and publishes the Heimdall documentation site, as tools/deploy.sh does: the home page and
+# Builds and publishes the Hermod documentation site, as tools/deploy.sh does: the home page and
 # each repository's guides, main's and dev's. On a push to dev or main here, once a day for the
 # other repositories' guides, and when asked.
 #
