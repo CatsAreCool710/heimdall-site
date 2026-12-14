@@ -1,6 +1,6 @@
-# Heimdall documentation site
+# Hermod documentation site
 
-Builds and publishes the website for Heimdall's documentation: a home page,
+Builds and publishes the website for Hermod's documentation: a home page,
 and a section for each repository's guides, built from its `docs/` folder.
 
 | Section | Repository | For |
@@ -52,8 +52,8 @@ Setting up the account and the web server is done on the server.
 
 ## How it's made
 
-Adapted from Heidrun's site tools, and, like the rest of Heimdall, written
-with AI coding tools, mainly Claude, directed by Heimdall's maintainer, a
+Adapted from Heidrun's site tools, and, like the rest of Hermod, written
+with AI coding tools, mainly Claude, directed by Hermod's maintainer, a
 programmer who uses a screen reader every day.
 
 ## License

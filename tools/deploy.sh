@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds the Heimdall documentation site and, with SITE_HOST set, publishes it. Shaped like
+# Builds the Hermod documentation site and, with SITE_HOST set, publishes it. Shaped like
 # Heidrun's tools/site/deploy.sh.
 #
 #     sh tools/deploy.sh            builds into build/site, to look at
