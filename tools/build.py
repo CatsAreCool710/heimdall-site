@@ -411,7 +411,7 @@ HOME = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hermod documentation</title>
-<meta name="description" content="Hermod is a privacy-first push-to-talk app, made to be used all day with a screen reader.">
+<meta name="description" content="Hermod is a privacy-first push-to-talk app, end-to-end encrypted, on a server you can host yourself.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -428,8 +428,7 @@ HOME = """<!doctype html>
 <h1>Hermod</h1>
 <p>Hermod is a privacy-first push-to-talk app: channels and contacts, live voice with talk tones,
 text messages and missed voice, all end-to-end encrypted, on a server you can host yourself that
-cannot hear or read what is said. It is made to be used all day with a screen reader, and to be as
-clear for sighted people.</p>
+cannot hear or read what is said.</p>
 <p>Hermod is very experimental. It has not been released, and its encryption and login code have
 not had an independent security audit. Don't rely on it yet to keep anything private or to reach
 anyone when it matters.</p>
