@@ -1,7 +1,7 @@
 name: Site
 
 # Builds and publishes the Hermod documentation site, as tools/deploy.sh does: the home page and
-# each repository's guides, main's and dev's. On a push to dev or main here, once a day for the
+# each repository's guides, from its dev branch. On a push to dev or main here, once a day for the
 # other repositories' guides, and when asked.
 #
 # It signs in as the site's deploy account, whose key may only run tools/receive.sh on the web

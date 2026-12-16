@@ -9,16 +9,12 @@ address (docs/install.md at install/), so the site works on any static host with
 rules. A section's pages share one navigation, in the order its docs/index.md lists them, and the
 site shares one stylesheet, made to be read with a screen reader, a keyboard, or large text.
 
-    python tools/build.py section <checkout> <out> <section> [--dev]
+    python tools/build.py section <checkout> <out> <section>
     python tools/build.py home <out>
-    python tools/build.py redirect <from> <to>
 
-section builds one repository's docs/ (and dev-docs/, under developers/) into <out>, a folder of
-the site such as site/android or site/android/dev; <section> is a key of SECTIONS. With --dev,
-the pages say they are for dev builds and link to the stable ones one folder up. home writes the
-home page and the stylesheet. redirect writes, for every page under <from>, a page at the same
-place under <to> that sends people on: a section with no stable release yet sends its readers to
-its dev guides. tools/deploy.sh runs them all.
+section builds one repository's docs/ (and dev-docs/, under developers/), from its dev branch,
+into <out>, a folder of the site such as site/android; <section> is a key of SECTIONS. home writes
+the home page and the stylesheet. tools/deploy.sh runs them all.
 
 Links become links between pages: within a section, to another section (a hermod-client guide's
 ../protocol/docs/encryption.md, or a GitHub address of another repository's docs/), and to GitHub
@@ -245,7 +241,6 @@ th { background: var(--nav-bg); }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1rem; color: var(--muted); font-size: 1rem; }
 .logo img { display: block; max-width: 100%; height: auto; }
-.channel { border: 2px solid var(--focus); border-radius: 6px; padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 """
 
@@ -269,10 +264,10 @@ PAGE = """<!doctype html>
 </nav>
 </header>
 <main id="content" tabindex="-1">
-{notice}{body}
+{body}
 </main>
 <footer>
-<p>Copyright 2026 Jeremiah Ticket and the Hermod contributors. This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. {other} <a href="{root}">All of Hermod's documentation</a>.</p>
+<p>Copyright 2026 Jeremiah Ticket and the Hermod contributors. This documentation is under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a> (CC BY 4.0). {site} is free software under the {license}. <a href="{source}">Its source on GitHub</a>. <a href="{root}">All of Hermod's documentation</a>.</p>
 </footer>
 </body>
 </html>
@@ -302,12 +297,6 @@ def description(md):
     return SITE_NAME
 
 
-DEV_NOTICE = ("<p class=\"channel\" role=\"note\">These guides are for {name}'s dev builds, and may describe "
-              "what isn't in a release yet. <a href=\"{stable}\">Guides for the stable release</a>.</p>\n")
-TO_DEV = '<a href="{dev}">Guides for dev builds</a>.'
-TO_STABLE = '<a href="{stable}">Guides for the stable release</a>.'
-
-
 def dev_order():
     """The developer docs: README, the developers/ page, first, then the rest by name."""
     if not DEV_DOCS.exists():
@@ -316,24 +305,24 @@ def dev_order():
     return (["README"] if (DEV_DOCS / "README.md").exists() else []) + rest
 
 
-def section_link(key, name, anchor, dev):
-    """A link to guide [name] of section [key], in the same channel, from anywhere on the site."""
-    return "%s%s/%s%s%s" % (SITE_ROOT, key, "dev/" if dev else "", "" if name == "index" else name + "/", anchor or "")
+def section_link(key, name, anchor):
+    """A link to guide [name] of section [key], from anywhere on the site."""
+    return "%s%s/%s%s" % (SITE_ROOT, key, "" if name == "index" else name + "/", anchor or "")
 
 
-def site_links(md, repo, branch, dev, in_docs):
+def site_links(md, repo, branch, in_docs):
     """A page's links to other repositories' guides and to other files, ready to render."""
     # Another repository's guide on GitHub: its section here.
     def github(m):
         key = BY_REPO.get(m.group(1))
         if key is None:
             return m.group(0)
-        return "](%s)" % section_link(key, m.group(2), m.group(3), dev)
+        return "](%s)" % section_link(key, m.group(2), m.group(3))
     md = re.sub(r"\]\(https://github\.com/CatsAreCool710/([\w-]+)/blob/[\w.-]+/docs/([\w-]+)\.md(#[^)]*)?\)", github, md)
     # The protocol, a submodule of the client and server: ../protocol/docs/x.md from docs/.
     up = "../" if in_docs else ""
     md = re.sub(r"\]\(" + re.escape(up) + r"protocol/docs/([\w-]+)\.md(#[^)]*)?\)",
-                lambda m: "](%s)" % section_link("protocol", m.group(1), m.group(2), dev), md)
+                lambda m: "](%s)" % section_link("protocol", m.group(1), m.group(2)), md)
     if in_docs:
         # A link into the developer docs, and to any other file in the repository: on GitHub.
         md = re.sub(r"\]\(\.\./dev-docs/([\w-]+)\.md(#[^)]*)?\)", lambda m: "](%sdevelopers/%s%s)" % (
@@ -354,7 +343,7 @@ def site_links(md, repo, branch, dev, in_docs):
     return md
 
 
-def build_section(checkout, out, key, dev=False):
+def build_section(checkout, out, key):
     global DOCS, DEV_DOCS
     section = SECTIONS[key]
     checkout = pathlib.Path(checkout)
@@ -362,13 +351,14 @@ def build_section(checkout, out, key, dev=False):
     DEV_DOCS = checkout / "dev-docs"
     if not (DOCS / "index.md").exists():
         sys.exit("%s has no docs/index.md." % checkout)
-    branch = "dev" if dev else "main"
+    # The guides as dev has them: the apps are built from dev, and there is no release yet.
+    branch = "dev"
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    # From the section's root, the site's root: android/ is one below it, android/dev/ two.
-    to_root = "../../" if dev else "../"
+    # From the section's root, the site's root: android/ is one below it.
+    to_root = "../"
     name_of = section["name"]
     pages = order()
     devs = dev_order()
@@ -388,20 +378,15 @@ def build_section(checkout, out, key, dev=False):
     def write(dest, md, body, title, up, current):
         root = up + to_root
         body = body.replace(SITE_ROOT, root).replace(GUIDES_ROOT, up)
-        if dev:
-            title += " (dev)"
-        stable = up + "../"
-        notice = DEV_NOTICE.format(name=html.escape(name_of), stable=stable) if dev else ""
-        other = TO_STABLE.format(stable=stable) if dev else TO_DEV.format(dev=up + "dev/")
         page = PAGE.format(title=html.escape(title), desc=html.escape(description(md)), root=root,
                            home=up or "./", site=html.escape(name_of), nav=nav(up, current), body=body,
-                           notice=notice, other=other, license=section["license"],
+                           license=section["license"],
                            source=GITHUB + section["repo"])
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
 
     for name in pages:
-        md = site_links((DOCS / (name + ".md")).read_text(encoding="utf-8"), section["repo"], branch, dev, True)
+        md = site_links((DOCS / (name + ".md")).read_text(encoding="utf-8"), section["repo"], branch, True)
         depth = 0 if name == "index" else 1
         up = "../" * depth
         title = name_of + " documentation" if name == "index" else "%s - %s" % (titles[name], name_of)
@@ -409,7 +394,7 @@ def build_section(checkout, out, key, dev=False):
               render(md, depth, []), title, up, name)
 
     for name in devs:
-        md = site_links((DEV_DOCS / (name + ".md")).read_text(encoding="utf-8"), section["repo"], branch, dev, False)
+        md = site_links((DEV_DOCS / (name + ".md")).read_text(encoding="utf-8"), section["repo"], branch, False)
         inner = 0 if name == "README" else 1
         up = "../" * (inner + 1)
         t = []
@@ -451,10 +436,8 @@ anyone when it matters.</p>
 <h2>Documentation</h2>
 {sections}
 <h2>Source code</h2>
-<p>Hermod is free software, on GitHub: <a href="{github}hermod-android">the Android app</a>,
-<a href="{github}hermod-client">the desktop and terminal apps</a>,
-<a href="{github}hermod-server">the server</a> and
-<a href="{github}hermod-protocol">the protocol</a>.</p>
+<p>Hermod is free software. Each part's repository is linked above, and Arch Linux packages are in
+<a href="{github}hermod-pkgbuilds">hermod-pkgbuilds on GitHub</a>.</p>
 <p>Copyright 2026 Jeremiah Ticket and the Hermod contributors. The documentation is under the
 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International
 license</a> (CC BY 4.0).</p>
@@ -470,47 +453,17 @@ def build_home(out):
     (out / "style.css").write_text(CSS, encoding="utf-8")
     nav = "\n".join('<li><a href="%s/">%s</a></li>' % (k, html.escape(s["name"])) for k, s in SECTIONS.items())
     sections = "\n".join(
-        '<h3><a href="%s/">%s</a></h3>\n<p>%s <a href="%s/dev/">Guides for dev builds</a>.</p>' % (
-            k, html.escape(s["name"]), html.escape(s["about"]), k) for k, s in SECTIONS.items())
+        '<h3><a href="%s/">%s</a></h3>\n<p>%s <a href="%s%s">%s on GitHub</a>.</p>' % (
+            k, html.escape(s["name"]), html.escape(s["about"]), GITHUB, s["repo"], s["repo"])
+        for k, s in SECTIONS.items())
     (out / "index.html").write_text(HOME.format(nav=nav, sections=sections, github=GITHUB), encoding="utf-8")
-
-
-REDIRECT = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Moved</title>
-<meta http-equiv="refresh" content="0; url={to}">
-<link rel="canonical" href="{to}">
-</head>
-<body>
-<p>There is no stable release yet. <a href="{to}">These guides are for dev builds</a>.</p>
-</body>
-</html>
-"""
-
-
-def redirect(frm, to):
-    """For every page under [frm], a page at the same place under [to] that sends people to it."""
-    frm, to = pathlib.Path(frm), pathlib.Path(to)
-    for page in sorted(frm.rglob("index.html")):
-        rel = page.relative_to(frm)
-        dest = to / rel
-        if dest.exists():
-            continue
-        depth = len(rel.parts) - 1
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        target = "../" * depth + frm.relative_to(to).as_posix() + "/" + rel.parent.as_posix() + "/"
-        dest.write_text(REDIRECT.format(to=target.replace("/./", "/")), encoding="utf-8")
 
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
-    if argv[:1] == ["section"] and len(argv) >= 4:
-        build_section(argv[1], argv[2], argv[3], dev="--dev" in argv)
+    if argv[:1] == ["section"] and len(argv) == 4:
+        build_section(argv[1], argv[2], argv[3])
     elif argv[:1] == ["home"] and len(argv) == 2:
         build_home(argv[1])
-    elif argv[:1] == ["redirect"] and len(argv) == 3:
-        redirect(argv[1], argv[2])
     else:
         sys.exit(__doc__)

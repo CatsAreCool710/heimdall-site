@@ -6,10 +6,8 @@
 #     sh tools/deploy.sh            builds into build/site, to look at
 #     SITE_HOST=<user>@<host> sh tools/deploy.sh
 #
-# Each repository's guides are built from its main branch, for the stable release, and from dev,
-# under dev/: each from that branch as GitHub has it, so what's published matches what people have
-# installed. A repository whose main has no guides yet has only its dev guides, and its section's
-# stable addresses send people to them.
+# Each repository's guides are built from its dev branch as GitHub has it, which is what the apps
+# and the server are built from, so what's published matches what people have installed.
 #
 # SITE_HOST is the deploy account on the web server, whose SSH key may run nothing but
 # tools/receive.sh there, which unpacks the site and swaps it in at once. The server and its
@@ -35,21 +33,12 @@ python "$root/tools/build.py" home "$tmp/site" > /dev/null
 echo "$sections" | while read -r key repo; do
     url=${SITE_SOURCES:+$SITE_SOURCES/$repo}
     url=${url:-https://github.com/CatsAreCool710/$repo}
-    for branch in main dev; do
-        if ! git clone -q --depth 1 --branch "$branch" "$url" "$tmp/src/$repo-$branch" 2> /dev/null; then
-            echo "$repo has no $branch branch; skipped."
-        elif [ ! -f "$tmp/src/$repo-$branch/docs/index.md" ]; then
-            echo "$repo's $branch has no docs/index.md yet; skipped."
-        else
-            if [ "$branch" = main ]; then
-                python "$root/tools/build.py" section "$tmp/src/$repo-$branch" "$tmp/site/$key" "$key"
-            else
-                python "$root/tools/build.py" section "$tmp/src/$repo-$branch" "$tmp/site/$key/dev" "$key" --dev
-            fi
-        fi
-    done
-    if [ ! -f "$tmp/site/$key/index.html" ] && [ -d "$tmp/site/$key/dev" ]; then
-        python "$root/tools/build.py" redirect "$tmp/site/$key/dev" "$tmp/site/$key"
+    if ! git clone -q --depth 1 --branch dev "$url" "$tmp/src/$repo" 2> /dev/null; then
+        echo "$repo has no dev branch; skipped."
+    elif [ ! -f "$tmp/src/$repo/docs/index.md" ]; then
+        echo "$repo's dev has no docs/index.md yet; skipped."
+    else
+        python "$root/tools/build.py" section "$tmp/src/$repo" "$tmp/site/$key" "$key"
     fi
 done
 echo "Built $(find "$tmp/site" -name index.html | wc -l) pages."

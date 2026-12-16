@@ -10,10 +10,8 @@ and a section for each repository's guides, built from its `docs/` folder.
 | `server/` | hermod-server | Running a server |
 | `protocol/` | hermod-protocol | Developers: the protocol, encryption and privacy |
 
-Each section is built from its repository's `main` branch, for the stable
-release, and from `dev`, under `dev/`. A repository whose `main` has no
-guides yet has only its dev guides, and its section's stable addresses send
-readers to them.
+Each section is built from its repository's `dev` branch, which the apps
+and the server are built from.
 
 The guides themselves live in each repository; change them there.
 
